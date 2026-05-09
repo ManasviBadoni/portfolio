@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP QUESTIONS</title>
+    <style>
+body {
+    background-color:rgb(3, 3, 44);
+    font-family: Arial;
+    padding: 20px;
+}
+
+div {
+    margin-bottom: 30px;
+}
+
+pre {
+    background:rgb(24, 22, 52);
+    color:rgb(195, 202, 188);
+    padding: 10px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+    <div>
+        <pre class="one">
+       Problem Statement 1:
+Create a web page to maintain a session using PHP.
+
+        </pre>
+
+        <pre class="ansone">
+        &lt;?php
+session_start();
+
+if(isset($_GET['logout'])) {
+
+    session_unset();
+    session_destroy();
+
+    header("Location: q1.php");
+
+    exit();
+}
+
+if(isset($_POST['login'])) {
+
+    $_SESSION['user'] = $_POST['username'];
+}
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+
+&lt;html&gt;
+
+&lt;head&gt;
+
+    &lt;title&gt;PHP SESSION EXAMPLE&lt;/title&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;?php
+
+if(isset($_SESSION['user'])) {
+
+?&gt;
+
+    &lt;h2&gt;Welcome &lt;?php echo $_SESSION['user']; ?&gt;&lt;/h2&gt;
+
+    &lt;p&gt;Session is active.&lt;/p&gt;
+
+    &lt;a href="q1.php?logout=true"&gt;Logout&lt;/a&gt;
+
+&lt;?php
+
+}
+
+else {
+
+?&gt;
+
+    &lt;h2&gt;Login Page&lt;/h2&gt;
+
+    &lt;form method="POST"&gt;
+
+        Enter Username:
+        &lt;input type="text" name="username" required&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;input type="submit" name="login" value="Login"&gt;
+
+    &lt;/form&gt;
+
+&lt;?php
+
+}
+
+?&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+        </pre>
+    </div>
+<a href="../output.html?img=output/php/output1.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="two">
+        Problem Statement 2:
+Create a program to write & retrieve cookies.
+
+        </pre>
+
+        <pre class="anstwo">
+       <?php
+if(isset($_POST['setcookie']))  {
+    $username=$_POST['username'];
+    setcookie("user" , $username , time() + 3600);
+    echo "Cookie has been set!<br>";
+}
+if(isset($_POST['deletecookie'])) {
+    setcookie("user", "", time() - 3600);
+    echo "Cookie deleted!<br>";
+}
+?>
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cookie Exapmle</title>
+    </head>
+    <body>
+    <h2>Cookie preview</h2>
+    <form method="POST">
+        Enter name: <input type="text" name="username" required>
+        <br><br>
+        <input type="submit" name="setcookie" value="Set Cookie">
+    </form>
+    <br>
+    <form method="POST">
+        <input type="submit" name="deletecookie" value="Delete Cookie">
+    </form>
+    <br>
+    <?php
+    if(isset($_COOKIE['user'])) {
+        echo "<h3>Welcome " . $_COOKIE['user'] . "</h3>";
+    } else {
+        echo "<h3>No Cookie found</h3>";
+    }
+    ?>
+    </body>
+</html>
+
+        </pre>
+    </div>
+<a href="../output.html?img=output/php/output2.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="three">
+       Problem Statement 3:
+Write a PHP program to store page views count in SESSION, to increment the count on each refresh, and to show the count on web page.
+
+        </pre>
+
+        <pre class="ansthree">
+&lt;?php
+
+session_start();
+
+if(isset($_SESSION['page_counter'])) {
+
+    $_SESSION['page_counter']++;
+
+}
+
+else {
+
+    $_SESSION['page_counter'] = 1;
+
+}
+
+?&gt;
+
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+
+    &lt;title&gt;Page Counter&lt;/title&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;Page Counter&lt;/h1&gt;
+
+    &lt;p&gt;
+
+        You have visited this page
+
+        &lt;?php echo $_SESSION['page_counter']; ?&gt;
+
+        times.
+
+    &lt;/p&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;        </pre>
+    </div>
+<a href="../output.html?img=output/php/output3.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="four">
+       Problem Statement 4:
+Write a PHP program to store current date-time in a COOKIE and display the "Last visited on date-time on the web page upon reopening of the same page.
+
+        </pre>
+
+        <pre class="ansfour">
+<?php
+
+if(isset($_COOKIE['last_visit'])) {
+    $last_visit = $_COOKIE['last_visit'];
+    echo "Last visited on: " . $last_visit . "<br>";
+} else {
+    echo "This is your first visit!<br>";
+}
+$current_time = date("Y-m-d H:i:s");
+setcookie("last_visit", $current_time, time() + 86400);
+?>
+        </pre>
+    </div>
+<a href="../output.html?img=output/php/output4.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="five">
+        Problem Statement 5:
+Create a login form with fields for User ID and Password. Upon form submission, validate the entered credentials by matching them with existing records. If the User ID and Password are correct, display a new welcome page.
+
+        </pre>
+
+        <pre class="ansfive">
+        LOGIN.PHP
+
+&lt;?php session_start(); ?&gt;
+
+&lt;!DOCTYPE html&gt;
+
+&lt;html&gt;
+
+&lt;body&gt;
+
+    &lt;h2&gt;Login Form&lt;/h2&gt;
+
+    &lt;form method="POST" action="check.php"&gt;
+
+        User ID:
+        &lt;input type="text" name="user_id"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        Password:
+        &lt;input type="password" name="password"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;input type="submit" value="Login"&gt;
+
+    &lt;/form&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+            CHECK.PHP
+
+&lt;?php
+
+session_start();
+
+$conn = new mysqli("localhost", "root", "", "login_db");
+
+$user = $_POST['user_id'];
+
+$pass = $_POST['password'];
+
+$sql = "SELECT * FROM users WHERE user_id='$user' AND password='$pass'";
+
+$result = $conn-&gt;query($sql);
+
+if ($result-&gt;num_rows &gt; 0) {
+
+    $_SESSION['user'] = $user;
+
+    header("Location: welcome.php");
+}
+
+else {
+
+    echo "Invalid User ID or Password";
+}
+
+?&gt;
+
+        </pre>
+    </div>
+<a href="../output.html?img=output/php/output5.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+</body>
+</html>

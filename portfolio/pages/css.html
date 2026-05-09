@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS QUESTIONS</title>
+    <style>
+body {
+    background-color:rgb(3, 3, 44);
+    font-family: Arial;
+    padding: 20px;
+}
+
+div {
+    margin-bottom: 30px;
+}
+
+pre {
+    background:rgb(24, 22, 52);
+    color:rgb(195, 202, 188);
+    padding: 10px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+    <div>
+        <pre class="one">
+PROBLEM STATEMENT 1: 
+Create a web page to show all hyperlinks with following specification:   1.Default color is pink. 2. Activecolor is blue 3. Visited color is Green 4.Hyperlink should be without underline.
+        </pre>
+
+        <pre class="ansone">
+        &lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Customer Profile&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;h1 align="center"&gt;Customer Profile&lt;/h1&gt;
+
+&lt;form&gt;
+&lt;fieldset&gt;
+
+&lt;table&gt;
+
+&lt;tr&gt;
+&lt;td&gt;Name:&lt;/td&gt;
+&lt;td&gt;&lt;input type="text" size="40"&gt;&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;Address:&lt;/td&gt;
+&lt;td&gt;&lt;input type="text" size="40"&gt;&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;Age:&lt;/td&gt;
+&lt;td&gt;&lt;input type="number"&gt;&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;Gender:&lt;/td&gt;
+&lt;td&gt;
+&lt;input type="radio" name="gender"&gt; Male
+&lt;input type="radio" name="gender"&gt; Female
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;Room Type:&lt;/td&gt;
+&lt;td&gt;
+&lt;input type="radio" name="room"&gt; A/C
+&lt;input type="radio" name="room"&gt; Non A/C
+&lt;input type="radio" name="room"&gt; Deluxe
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;Type of Payment:&lt;/td&gt;
+&lt;td&gt;
+&lt;input type="radio" name="payment"&gt; Cash
+&lt;input type="radio" name="payment"&gt; Credit/Debit Card
+&lt;input type="radio" name="payment"&gt; Coupons
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;
+&lt;input type="submit" value="Send data"&gt;
+&lt;input type="reset" value="Reset form"&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;/table&gt;
+
+&lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+    </div>
+    <a href="../output.html?img=output/css/output1.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="two">
+PROBLEM STATEMENT 2: 
+Create Box Shadow and text Shadow using CSS3
+        </pre>
+
+        <pre class="anstwo">
+        &lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;box and text shadow using css3&lt;/title&gt;
+
+    &lt;style&gt;
+        /* text shadow */
+        h1{
+            color:black;
+            text-align:center;
+            text-shadow: 3px 3px 10px red;
+        }
+
+        /* box shadow */
+        .box{
+            width:500px;
+            height:500px;
+            background-color:red;
+            margin:50px;
+            text-align:center;
+            line-height:100px;
+            font-size:medium;
+            color:yellow;
+            box-shadow:5px 5px 10px green;
+        }
+    &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;this is example of text shadow&lt;/h1&gt;
+
+    &lt;div class="box"&gt;
+        this is example of box shadow
+    &lt;/div&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+        </pre>
+    </div>
+<a href="../output.html?img=output/css/output2.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="three">
+        PROBLEM STATEMENT 3: 
+Create Rounded Corners using css3.
+
+        </pre>
+
+        <pre class="ansthree">
+       &lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+
+    &lt;style&gt;
+        .box{
+            width:100px;
+            height:100px;
+            background-color:yellow;
+            border:10px solid darkblue;
+            border-radius:20px;
+            text-align:center;
+            font-size:large;
+            color:darkred;
+        }
+    &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div class="box"&gt;
+        Example Box
+    &lt;/div&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+        </pre>
+    </div>
+    <a href="../output.html?img=output/css/output3.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="four">
+        PROBLEM STATEMENT 4: 
+Create a web page to show newspaper layout effects on contents given in web page (i.e. in multiple columns).
+
+        </pre>
+
+        <pre class="ansfour">
+        &lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;newspaper columns&lt;/title&gt;
+
+    &lt;style&gt;
+        .newspaper{
+            column-count:3;
+            column-gap:30px;
+            column-rule:2px solid darkblue;
+            padding:20px;
+        }
+    &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div class="newspaper"&gt;
+        Artificial Intelligence is transforming the world rapidly.
+        Many industries are adopting AI technologies to improve efficiency.
+        AI is widely used in healthcare, education, finance, and transportation.
+
+        Machine learning and deep learning are important parts of AI.
+        Companies like Google, Microsoft, and Amazon are investing heavily in AI research.
+
+        In the future, AI is expected to play an even bigger role in daily life.
+        Smart homes, autonomous vehicles, and virtual assistants are examples of AI-powered innovations
+        that are becoming more common around the world.
+    &lt;/div&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+        </pre>
+    </div>
+    <a href="../output.html?img=output/css/output4.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="five">
+PROBLEM STATEMENT 5:
+Create a web page to show transition effect in such a way so that elements gradually change from one style to another style.
+        </pre>
+
+        <pre class="ansfive">
+        &lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;title&gt;transition effects&lt;/title&gt;
+
+    &lt;style&gt;
+        .box{
+            width:500px;
+            height:200px;
+            background-color:rgb(51, 166, 178);
+            text-align:center;
+            font-size:20px;
+            transition:5s;
+        }
+
+        .box:hover{
+            background-color:rgb(255, 0, 81);
+            width:200px;
+            height:200px;
+            font-size:25px;
+        }
+    &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h2 style="text-align:center"&gt;css transition example&lt;/h2&gt;
+
+    &lt;div class="box"&gt;
+        HOVER ME
+    &lt;/div&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+        </pre>
+        <a href="../output.html?img=output/css/output5.jpg" target="_blank">
+        <button>OUTPUT</button>
+</a>
+    </div>
+
+</body>
+</html>

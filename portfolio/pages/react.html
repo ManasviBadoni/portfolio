@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REACT QUESTIONS</title>
+    <style>
+body {
+    background-color:rgb(3, 3, 44);
+    font-family: Arial;
+    padding: 20px;
+}
+
+div {
+    margin-bottom: 30px;
+}
+
+pre {
+    background:rgb(24, 22, 52);
+    color:rgb(195, 202, 188);
+    padding: 10px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+    <div>
+        <pre class="one">
+       Problem Statement 1:
+Create a functional component that accepts props and displays a personalized message.
+
+        </pre>
+
+        <pre class="ansone">
+        GREETINGS.JS
+
+import React from "react";
+
+function Greeting(props) {
+
+  return (
+
+    &lt;div&gt;
+
+      &lt;h2&gt;Hello, {props.name}!&lt;/h2&gt;
+
+      &lt;p&gt;Welcome to React programming&lt;/p&gt;
+
+    &lt;/div&gt;
+
+  );
+}
+
+export default Greeting;
+APP.JS
+
+import React from "react";
+
+import Greeting from "./Greeting";
+
+function App() {
+
+  return (
+
+    &lt;div&gt;
+
+      &lt;Greeting name="Anirudh" /&gt;
+
+      &lt;Greeting name="Rahul" /&gt;
+
+      &lt;Greeting name="Priya" /&gt;
+
+    &lt;/div&gt;
+
+  );
+}
+
+export default App;
+        </pre>
+    </div>
+<a href="../output.html?img=output/react/output1.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="two">
+        Problem Statement 2:
+Create a class component that maintains a counter and provides buttons to increase and decrease the counter.
+
+        </pre>
+
+        <pre class="anstwo">
+        import React, { Component } from "react";
+
+class Counter extends Component {
+
+  constructor() {
+
+    super();
+
+    this.state = {
+
+      count: 0
+
+    };
+  }
+
+  increase = () =&gt; {
+
+    this.setState({
+
+      count: this.state.count + 1
+
+    });
+  };
+
+  decrease = () =&gt; {
+
+    this.setState({
+
+      count: this.state.count - 1
+
+    });
+  };
+
+  render() {
+
+    return (
+
+      &lt;div style={{ textAlign: "center", marginTop: "50px" }}&gt;
+
+        &lt;h2&gt;
+
+          Counter: {this.state.count}
+
+        &lt;/h2&gt;
+
+        &lt;button onClick={this.increase}&gt;
+
+          Increase
+
+        &lt;/button&gt;
+
+        &lt;button
+          onClick={this.decrease}
+          style={{ marginLeft: "10px" }}
+        &gt;
+
+          Decrease
+
+        &lt;/button&gt;
+
+      &lt;/div&gt;
+
+    );
+  }
+}
+
+export default Counter;
+        </pre>
+    </div>
+<a href="../output.html?img=output/react/output2.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="three">
+        Problem Statement 3:
+Create a functional component that maintains a counter and provides buttons to increase, decrease and reset the counter.
+
+        </pre>
+
+        <pre class="ansthree">
+import React, { useState } from "react";
+
+function Counter() {
+
+  const [count, setCount] = useState(0);
+
+  const increase = () =&gt; {
+
+    setCount(count + 1);
+
+  };
+
+  const decrease = () =&gt; {
+
+    setCount(count - 1);
+
+  };
+
+  const reset = () =&gt; {
+
+    setCount(0);
+
+  };
+
+  return (
+
+    &lt;div style={{ textAlign: "center", marginTop: "50px" }}&gt;
+
+      &lt;h2&gt;
+
+        Counter: {count}
+
+      &lt;/h2&gt;
+
+      &lt;button onClick={increase}&gt;
+
+        Increase
+
+      &lt;/button&gt;
+
+      &lt;button
+        onClick={decrease}
+        style={{ marginLeft: "10px" }}
+      &gt;
+
+        Decrease
+
+      &lt;/button&gt;
+
+      &lt;button
+        onClick={reset}
+        style={{ marginLeft: "10px" }}
+      &gt;
+
+        Reset
+
+      &lt;/button&gt;
+
+    &lt;/div&gt;
+
+  );
+}
+
+export default Counter;        </pre>
+    </div>
+<a href="../output.html?img=output/react/output3.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="four">
+        Problem Statement 4:
+Create a functional component that displays a running clock and the current date.
+
+        </pre>
+
+        <pre class="ansfour">
+        import React, { useState, useEffect } from "react";
+
+function Clock() {
+
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() =&gt; {
+
+    const timer = setInterval(() =&gt; {
+
+      setTime(new Date());
+
+    }, 1000);
+
+    return () =&gt; clearInterval(timer);
+
+  }, []);
+
+  return (
+
+    &lt;div style={{ textAlign: "center", marginTop: "50px" }}&gt;
+
+      &lt;h2&gt;
+
+        Current Time: {time.toLocaleTimeString()}
+
+      &lt;/h2&gt;
+
+      &lt;h3&gt;
+
+        Current Date: {time.toLocaleDateString()}
+
+      &lt;/h3&gt;
+
+    &lt;/div&gt;
+
+  );
+}
+
+export default Clock;
+        </pre>
+    </div>
+<a href="../output.html?img=output/react/output4.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="five">
+        Problem Statement 5:
+Create a component with a form that updates the state based on user input.
+
+        </pre>
+
+        <pre class="ansfive">
+        import React, { useState } from "react";
+
+function UserForm() {
+
+  const [formData, setFormData] = useState({
+
+    name: "",
+    email: ""
+
+  });
+
+  const handleChange = (e) =&gt; {
+
+    const { name, value } = e.target;
+
+    setFormData({
+
+      ...formData,
+      [name]: value
+
+    });
+  };
+
+  const handleSubmit = (e) =&gt; {
+
+    e.preventDefault();
+
+    alert(`Name: ${formData.name}, Email: ${formData.email}`);
+
+  };
+
+  return (
+
+    &lt;div style={{ textAlign: "center", marginTop: "50px" }}&gt;
+
+      &lt;h2&gt;User Form&lt;/h2&gt;
+
+      &lt;form onSubmit={handleSubmit}&gt;
+
+        &lt;input
+          type="text"
+          name="name"
+          placeholder="Enter Name"
+          value={formData.name}
+          onChange={handleChange}
+        /&gt;
+
+        &lt;br /&gt;&lt;br /&gt;
+
+        &lt;input
+          type="email"
+          name="email"
+          placeholder="Enter Email"
+          value={formData.email}
+          onChange={handleChange}
+        /&gt;
+
+        &lt;br /&gt;&lt;br /&gt;
+
+        &lt;button type="submit"&gt;
+
+          Submit
+
+        &lt;/button&gt;
+
+      &lt;/form&gt;
+
+      &lt;h3&gt;Live Data:&lt;/h3&gt;
+
+      &lt;p&gt;Name: {formData.name}&lt;/p&gt;
+
+      &lt;p&gt;Email: {formData.email}&lt;/p&gt;
+
+    &lt;/div&gt;
+
+  );
+}
+
+export default UserForm;
+        </pre>
+    </div>
+<a href="../output.html?img=output/react/output5.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+</body>
+</html>

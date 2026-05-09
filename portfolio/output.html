@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Output</title>
+</head>
+
+<body style="text-align:center; font-family:Arial;">
+
+<h2>Output</h2>
+
+<img id="img" width="500">
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const imageName = params.get("img");
+
+document.getElementById("img").src = imageName;
+</script>
+
+</body>
+</html>

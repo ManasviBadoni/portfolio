@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVASCRIPT QUESTIONS</title>
+    <style>
+body {
+    background-color:rgb(3, 3, 44);
+    font-family: Arial;
+    padding: 20px;
+}
+
+div {
+    margin-bottom: 30px;
+}
+
+pre {
+    background:rgb(24, 22, 52);
+    color:rgb(195, 202, 188);
+    padding: 10px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+    <div>
+        <pre class="one">
+         Problem Statement 1:
+Design a web page to validate credit card numbers per the specifications below. The following tables outline the major credit cards you want to validate and allow prefixes and lengths.
+Source Code:
+        </pre>
+
+        <pre class="ansone">
+       &lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;title&gt;CREDIT CARD VALIDATOR&lt;/title&gt;
+
+    &lt;style&gt;
+        .input-field {
+            width: 175px;
+            height: 25px;
+            border: 2px solid black;
+            border-radius: 20px;
+            margin: 15px;
+            padding: 10px;
+            background-color: red;
+            box-shadow: 5px 5px 3px blue;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            cursor: pointer;
+        }
+
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+    &lt;/style&gt;
+
+    &lt;script&gt;
+
+        function validatecard() {
+
+            var card = document.getElementById("card").value;
+
+            if (!/^[0-9]+$/.test(card)) {
+                alert("Card must contain only digits");
+                return;
+            }
+
+            var len = card.length;
+
+            // Visa Card
+            if (card.startsWith("4") &amp;&amp; (len == 13 || len == 16)) {
+                alert("Valid Visa Card");
+            }
+
+            // Master Card
+            else if (
+                (card.startsWith("51") ||
+                 card.startsWith("52") ||
+                 card.startsWith("53") ||
+                 card.startsWith("54") ||
+                 card.startsWith("55"))
+                 &amp;&amp; len == 16) {
+
+                alert("Valid Master Card");
+            }
+
+            // American Express
+            else if (
+                (card.startsWith("34") ||
+                 card.startsWith("35") ||
+                 card.startsWith("36") ||
+                 card.startsWith("37"))
+                 &amp;&amp; len == 15) {
+
+                alert("Valid American Card");
+            }
+
+            else {
+                alert("Invalid credit card number");
+            }
+        }
+
+    &lt;/script&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h2&gt;Credit Card Validation&lt;/h2&gt;
+
+    Enter Card Number:
+
+    &lt;input type="text" id="card" class="input-field"&gt;
+
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;button onclick="validatecard()"&gt;Validate&lt;/button&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+        </pre>
+    </div>
+<a href="../output.html?img=output/js/output1.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="two">
+Problem Statement 2:
+Design a web page to validate the following according to the standard conditions. 
+a. Name 
+b. E-Mail-id and 
+c. Password
+        </pre>
+
+        <pre class="anstwo">
+&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+
+    &lt;title&gt;Form Validation&lt;/title&gt;
+
+    &lt;script&gt;
+
+        function formvalidation() {
+
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+
+            // Name Validation
+            if (!/^[A-Za-z ]+$/.test(name)) {
+                alert("Name only contains letters");
+                return false;
+            }
+
+            // Email Validation
+            if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+                alert("Enter valid email id");
+                return false;
+            }
+
+            // Password Validation
+            if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(password)) {
+                alert("Password must contain 8 characters with uppercase, lowercase and number");
+                return false;
+            }
+
+            alert("All inputs are valid");
+            return true;
+        }
+
+    &lt;/script&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h2&gt;Validation Form&lt;/h2&gt;
+
+    &lt;form onsubmit="return formvalidation()"&gt;
+
+        Name:
+        &lt;input type="text" id="name"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        Email:
+        &lt;input type="text" id="email"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        Password:
+        &lt;input type="text" id="password"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;button type="submit"&gt;Submit&lt;/button&gt;
+
+    &lt;/form&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;        </pre>
+    </div>
+<a href="../output.html?img=output/js/output2.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="three">
+Problem Statement 3:
+Store some country names and their capitals. Ask the user to select a country and its capital from two lists. If the match is correct, display “Correct answer”; otherwise, display an error message and tell the correct answer.
+        </pre>
+
+        <pre class="ansthree">
+&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+
+    &lt;title&gt;Country Capital Match&lt;/title&gt;
+
+    &lt;script&gt;
+
+        function checkcapital() {
+
+            var country = document.getElementById("country").value;
+            var capital = document.getElementById("capital").value;
+
+            var data = {
+
+                "India": "Delhi",
+                "Usa": "Washington Dc",
+                "France": "Paris",
+                "Japan": "Tokyo",
+                "Australia": "Canberra"
+
+            };
+
+            if (data[country] == capital) {
+
+                alert("Correct Answer");
+
+            }
+
+            else {
+
+                alert("The capital of " + country + " is " + data[country]);
+
+            }
+        }
+
+    &lt;/script&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h2&gt;Country and Capital Matching&lt;/h2&gt;
+
+    &lt;label&gt;Select Country:&lt;/label&gt;
+
+    &lt;select id="country"&gt;
+
+        &lt;option&gt;Select Country&lt;/option&gt;
+        &lt;option&gt;India&lt;/option&gt;
+        &lt;option&gt;Usa&lt;/option&gt;
+        &lt;option&gt;France&lt;/option&gt;
+        &lt;option&gt;Japan&lt;/option&gt;
+        &lt;option&gt;Australia&lt;/option&gt;
+
+    &lt;/select&gt;
+
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label&gt;Select Capital:&lt;/label&gt;
+
+    &lt;select id="capital"&gt;
+
+        &lt;option&gt;Select Capital&lt;/option&gt;
+        &lt;option&gt;Delhi&lt;/option&gt;
+        &lt;option&gt;Washington Dc&lt;/option&gt;
+        &lt;option&gt;Paris&lt;/option&gt;
+        &lt;option&gt;Tokyo&lt;/option&gt;
+        &lt;option&gt;Canberra&lt;/option&gt;
+
+    &lt;/select&gt;
+
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;button onclick="checkcapital()"&gt;Check&lt;/button&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;        </pre>
+    </div>
+<a href="../output.html?img=output/js/output3.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="four">
+Problem Statement 4:
+Design the simple Calculator.
+        </pre>
+
+        <pre class="ansfour">
+&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+
+    &lt;title&gt;Simple Calculator&lt;/title&gt;
+
+    &lt;style&gt;
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            justify-content: center;
+        }
+
+        input {
+            width: 200px;
+            height: 30px;
+            font-size: 18px;
+            margin: 10px;
+            box-shadow: 0 0 15px lime;
+        }
+
+        button {
+            width: 50px;
+            height: 40px;
+            font-size: 18px;
+            margin: 5px;
+        }
+
+    &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h2&gt;Simple Calculator&lt;/h2&gt;
+
+    &lt;input type="text" id="result" readonly&gt;
+
+    &lt;br&gt;
+
+    &lt;button onclick="addvalue('7')"&gt;7&lt;/button&gt;
+    &lt;button onclick="addvalue('8')"&gt;8&lt;/button&gt;
+    &lt;button onclick="addvalue('9')"&gt;9&lt;/button&gt;
+    &lt;button onclick="addvalue('/')"&gt;/&lt;/button&gt;
+
+    &lt;br&gt;
+
+    &lt;button onclick="addvalue('4')"&gt;4&lt;/button&gt;
+    &lt;button onclick="addvalue('5')"&gt;5&lt;/button&gt;
+    &lt;button onclick="addvalue('6')"&gt;6&lt;/button&gt;
+    &lt;button onclick="addvalue('*')"&gt;*&lt;/button&gt;
+
+    &lt;br&gt;
+
+    &lt;button onclick="addvalue('1')"&gt;1&lt;/button&gt;
+    &lt;button onclick="addvalue('2')"&gt;2&lt;/button&gt;
+    &lt;button onclick="addvalue('3')"&gt;3&lt;/button&gt;
+    &lt;button onclick="addvalue('-')"&gt;-&lt;/button&gt;
+
+    &lt;br&gt;
+
+    &lt;button onclick="addvalue('0')"&gt;0&lt;/button&gt;
+    &lt;button onclick="clearResult()"&gt;C&lt;/button&gt;
+    &lt;button onclick="calculate()"&gt;=&lt;/button&gt;
+    &lt;button onclick="addvalue('+')"&gt;+&lt;/button&gt;
+
+    &lt;script&gt;
+
+        function addvalue(value) {
+
+            document.getElementById("result").value += value;
+
+        }
+
+        function clearResult() {
+
+            document.getElementById("result").value = "";
+
+        }
+
+        function calculate() {
+
+            var expression = document.getElementById("result").value;
+
+            document.getElementById("result").value = eval(expression);
+
+        }
+
+    &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;        </pre>
+    </div>
+<a href="../output.html?img=output/js/output4.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+    <div>
+        <pre class="five">
+Problem Statement 6:
+Design a web page that implements a running clock.
+        </pre>
+
+        <pre class="ansfive">
+&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+
+    &lt;title&gt;Digital Clock&lt;/title&gt;
+
+    &lt;style&gt;
+
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 150px;
+            background-color: black;
+            color: lime;
+        }
+
+        #clock {
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+    &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;Modern Clock&lt;/h1&gt;
+
+    &lt;div id="clock"&gt;&lt;/div&gt;
+
+    &lt;script&gt;
+
+        function showTime() {
+
+            var now = new Date();
+
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var seconds = now.getSeconds();
+
+            if (hours &lt; 10)
+                hours = "0" + hours;
+
+            if (minutes &lt; 10)
+                minutes = "0" + minutes;
+
+            if (seconds &lt; 10)
+                seconds = "0" + seconds;
+
+            var time = hours + ":" + minutes + ":" + seconds;
+
+            document.getElementById("clock").innerHTML = time;
+        }
+
+        setInterval(showTime, 1000);
+
+        showTime();
+
+    &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;        </pre>
+    </div>
+<a href="../output.html?img=output/js/output5.jpg" target="_blank">
+<button>OUTPUT</button>
+</a>
+</body>
+</html>
